@@ -1,0 +1,2 @@
+# Keep LF line endings everywhere: the verbatim copies of the original code must stay byte-identical to the original (LF) files.
+* text=auto eol=lf

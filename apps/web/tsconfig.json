@@ -1,0 +1,55 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "allowJs": false,
+    "resolveJsonModule": true,
+    "incremental": true,
+    "types": [
+      "node"
+    ],
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": [
+        "./*"
+      ],
+      "react-router-dom": [
+        "./client-next/router-compat.tsx"
+      ]
+    },
+    "esModuleInterop": true
+  },
+  "include": [
+    "next-env.d.ts",
+    "app/**/*.ts",
+    "app/**/*.tsx",
+    "server/**/*.ts",
+    "client/**/*.ts",
+    "client/**/*.tsx",
+    ".next/types/**/*.ts",
+    "proxy.ts",
+    "instrumentation.ts",
+    ".next/dev/types/**/*.ts",
+    "client-next/**/*.ts",
+    "client-next/**/*.tsx"
+  ],
+  "exclude": [
+    "node_modules",
+    "generated"
+  ]
+}

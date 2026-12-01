@@ -1,0 +1,25 @@
+// Catalog dump over a pg connection (same queries as evidence/dump-schema.mjs), normalised for diffing.
+import pg from 'pg';
+const [url, outFile] = process.argv.slice(2);
+const c = new pg.Client({ connectionString: url });
+await c.connect();
+const q = async (s) => (await c.query(s)).rows;
+const L = [];
+const add = (title, rows) => { L.push(`## ${title}`); for (const r of rows) L.push(JSON.stringify(r)); };
+add('tables', await q(`select table_name from information_schema.tables where table_schema='public' and table_type='BASE TABLE' order by 1`));
+add('columns', await q(`select table_name, column_name, udt_name, is_nullable, column_default from information_schema.columns where table_schema='public' order by 1, ordinal_position`));
+add('constraints', await q(`select conrelid::regclass::text tbl, conname, contype, condeferrable, condeferred, pg_get_constraintdef(oid) def from pg_constraint where connamespace='public'::regnamespace order by 1,2`));
+add('indexes', await q(`select tablename, indexname, indexdef from pg_indexes where schemaname='public' order by 1,2`));
+add('triggers', await q(`select tgrelid::regclass::text tbl, tgname, pg_get_triggerdef(oid) def from pg_trigger where not tgisinternal order by 1,2`));
+add('functions', await q(`select p.proname, md5(pg_get_functiondef(p.oid)) def_md5 from pg_proc p where p.pronamespace='public'::regnamespace order by 1`));
+add('rls', await q(`select relname, relrowsecurity, relforcerowsecurity from pg_class where relnamespace='public'::regnamespace and relkind='r' order by 1`));
+add('policies', await q(`select tablename, policyname, permissive, roles::text, cmd, qual, with_check from pg_policies order by 1,2`));
+add('roles', await q(`select rolname, rolsuper, rolbypassrls, rolcanlogin from pg_roles where rolname in ('app_user','ib_auth') order by 1`));
+add('role_members', await q(`select r.rolname role, m.rolname member from pg_auth_members a join pg_roles r on r.oid=a.roleid join pg_roles m on m.oid=a.member where r.rolname in ('app_user','ib_auth') order by 1,2`));
+add('grants', await q(`select grantee, table_name, string_agg(privilege_type, ',' order by privilege_type) privs from information_schema.role_table_grants where table_schema='public' and grantee in ('app_user','ib_auth','PUBLIC') group by 1,2 order by 1,2`));
+add('function_grants', await q(`select routine_name, grantee, privilege_type from information_schema.routine_privileges where routine_schema='public' and grantee in ('app_user','ib_auth') order by 1,2`));
+add('schema_acl', await q(`select nspacl::text from pg_namespace where nspname='public'`));
+add('schema_migrations', await q(`select name from schema_migrations order by 1`));
+await c.end();
+(await import('node:fs')).writeFileSync(outFile, L.join('\n') + '\n');
+console.log('dumped', L.length, 'lines');

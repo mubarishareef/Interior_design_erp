@@ -1,0 +1,23 @@
+node_modules
+**/node_modules
+# local data of every kind (PGlite database, field.key, uploads) at any depth: apps/api/data is where the local database lives
+data
+**/data
+data-*
+**/data-*
+backups
+**/backups
+out
+**/out
+.git
+.env
+**/.env
+.env.*
+**/.env.*
+!.env.example
+.tmp-build-*
+**/dist
+.playwright-mcp
+*.zip
+*.jpeg
+*.jpg

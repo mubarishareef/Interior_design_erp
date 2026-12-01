@@ -1,0 +1,13 @@
+/* Accounting area — small additions on top of the shared design system. */
+.treat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 860px) { .treat-grid { grid-template-columns: 1fr; } }
+.treat { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; background: var(--surface); }
+.treat .t-name { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.progress { height: 6px; background: var(--gray-bg); border-radius: 3px; overflow: hidden; min-width: 90px; }
+.progress > i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.progress.over > i { background: var(--red); }
+.balance-chip { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 6px; font-weight: 600; }
+.balance-chip.ok { background: var(--green-bg); color: var(--green); }
+.balance-chip.off { background: var(--red-bg); color: var(--red); }
+.jl td { padding: 6px 8px; }
+.jl .input { min-height: 34px; padding: 6px 8px; }
